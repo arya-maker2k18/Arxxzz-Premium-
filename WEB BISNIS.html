@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Arxxzz Store | Premium, Bot, Topup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(145deg, #f9fafc 0%, #f0f2f5 100%); color: #1e293b; overflow-x: hidden; }
+        .wave-bg { position: fixed; bottom: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800"><path fill="%23e0e7ff" fill-opacity="0.4" d="M0,192L48,197.3C96,203,192,213,288,208C384,203,480,181,576,186.7C672,192,768,224,864,234.7C960,245,1056,235,1152,213.3C1248,192,1344,160,1392,144L1440,128L1440,800L1392,800C1344,800,1248,800,1152,800C1056,800,960,800,864,800C768,800,672,800,576,800C480,800,384,800,288,800C192,800,96,800,48,800L0,800Z"></path></svg>') repeat-x bottom; background-size: cover; opacity: 0.5; pointer-events: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; position: relative; }
+        .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); border-radius: 2rem; padding: 1.5rem 2rem; }
+        .hero-left { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+        .avatar { width: 75px; height: 75px; background: linear-gradient(135deg, #8b5cf6, #ec4899); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .avatar img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid white; }
+        .hero-text h1 { font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #1e293b, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero-text p { color: #475569; font-size: 0.85rem; }
+        .social-buttons { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .social-btn { display: inline-flex; align-items: center; gap: 6px; background: white; padding: 0.4rem 0.9rem; border-radius: 40px; text-decoration: none; font-weight: 500; font-size: 0.8rem; border: 1px solid #e2e8f0; }
+        .social-btn i { font-size: 1rem; }
+        .social-btn.youtube { color: #ff0000; } .social-btn.tiktok { color: #000000; } .social-btn.instagram { color: #e4405f; } .social-btn.whatsapp { color: #25D366; }
+        .social-btn:hover { transform: translateY(-2px); background: #f8fafc; }
+        .cards-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .card { background: white; border-radius: 1.5rem; padding: 1.2rem 1rem; text-align: center; box-shadow: 0 10px 20px -8px rgba(0,0,0,0.08); transition: 0.25s; cursor: pointer; border: 1px solid #eef2ff; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -12px rgba(139,92,246,0.25); border-color: #c4b5fd; }
+        .card-icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: inline-block; padding: 0.7rem; border-radius: 1.5rem; background: #f3e8ff; color: #8b5cf6; }
+        .card h3 { font-size: 1.3rem; font-weight: 700; }
+        .card p { font-size: 0.8rem; color: #475569; }
+        .price { font-size: 1.2rem; font-weight: 800; color: #8b5cf6; margin: 0.7rem 0; }
+        .card button { background: #1e293b; color: white; border: none; padding: 0.5rem 1rem; border-radius: 40px; font-weight: 500; width: 100%; cursor: pointer; }
+        .card button:hover { background: #8b5cf6; }
+        .info-row { display: flex; flex-wrap: wrap; gap: 1.5rem; background: white; border-radius: 1.5rem; padding: 1.5rem; margin-top: 2rem; }
+        .payment-icons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+        .payment-icons span { background: #f1f5f9; padding: 0.3rem 0.8rem; border-radius: 30px; font-size: 0.8rem; }
+        .testi { border-left: 3px solid #8b5cf6; padding-left: 0.8rem; margin: 0.8rem 0; font-size: 0.85rem; }
+        footer { text-align: center; margin-top: 2.5rem; color: #64748b; font-size: 0.8rem; }
+        /* Modal umum */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 1000; display: none; justify-content: center; align-items: center; }
+        .modal-content { background: white; border-radius: 2rem; max-width: 500px; width: 90%; padding: 2rem; position: relative; animation: modalFade 0.3s ease; }
+        @keyframes modalFade { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .modal-close { position: absolute; top: 1rem; right: 1.5rem; font-size: 1.5rem; cursor: pointer; color: #94a3b8; }
+        .step-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 1.2rem; border-left: 4px solid #8b5cf6; padding-left: 1rem; }
+        .option-group { margin-bottom: 1.2rem; }
+        .option-group label { font-weight: 600; display: block; margin-bottom: 0.5rem; }
+        .option-buttons { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .option-btn { background: #f1f5f9; padding: 0.4rem 1rem; border-radius: 40px; cursor: pointer; font-size: 0.85rem; }
+        .option-btn.selected { background: #8b5cf6; color: white; }
+        .total-price { font-size: 1.3rem; font-weight: 800; color: #8b5cf6; margin: 1rem 0; }
+        .pay-btn, .confirm-btn { background: #8b5cf6; color: white; border: none; padding: 0.7rem; border-radius: 40px; font-weight: 600; width: 100%; cursor: pointer; margin-top: 0.5rem; }
+        .method-list { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+        .method-item { flex: 1; text-align: center; background: #f1f5f9; padding: 0.8rem; border-radius: 1rem; cursor: pointer; transition: 0.2s; }
+        .method-item:hover { background: #e2e8f0; }
+        .method-item i { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+        .payment-detail { background: #f8fafc; padding: 1rem; border-radius: 1rem; margin: 1rem 0; text-align: center; word-break: break-all; }
+        .copy-btn { background: #334155; color: white; border: none; padding: 0.3rem 1rem; border-radius: 30px; cursor: pointer; margin-top: 0.5rem; }
+        .qris-img { max-width: 200px; margin: 0 auto; display: block; }
+        @media (max-width: 768px) { .hero { flex-direction: column; text-align: center; } .hero-left { flex-direction: column; } .social-buttons { justify-content: center; } }
+    </style>
+</head>
+<body>
+<div class="wave-bg"></div>
+<div class="container">
+    <div class="hero">
+        <div class="hero-left">
+            <div class="avatar"><img src="https://api.imghippo.com/files/LKS5207TJo.png" alt="Profile"></div>
+            <div class="hero-text"><h1>ARXXZZ OFFICIAL</h1><p><i class="fas fa-map-marker-alt"></i> Digital Creator</p><p>Akses premium & solusi digital</p></div>
+        </div>
+        <div class="social-buttons">
+            <a href="#" class="social-btn youtube"><i class="fab fa-youtube"></i> YouTube</a>
+            <a href="#" class="social-btn tiktok"><i class="fab fa-tiktok"></i> TikTok</a>
+            <a href="#" class="social-btn instagram"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </div>
+    <div class="cards-section">
+        <div class="card" id="premiumCard"><div class="card-icon"><i class="fas fa-film"></i></div><h3>Aplikasi Premium</h3><p>Alight Motion • CapCut</p><div class="price">Solusi Editing Anda</div><button>Beli Sekarang</button></div>
+        <div class="card" id="botCard"><div class="card-icon"><i class="fab fa-whatsapp"></i></div><h3>Panel Bot WhatsApp</h3><p>Auto-reply • Anti-ban</p><div class="price">Panel Untuk Bot Wa</div><button>Beli Sekarang</button></div>
+        <div class="card" onclick="alert('Top-Up Game segera hadir')"><div class="card-icon"><i class="fas fa-gamepad"></i></div><h3>Top-Up Game</h3><p>ML • FF • Genshin</p><div class="price">Comming Soon...</div><button>Top Up</button></div>
+    </div>
+    <div class="info-row">
+        <div class="info-box"><h3><i class="fas fa-credit-card"></i> Metode Pembayaran</h3><div class="payment-icons"><span>QRIS</span><span>Dana</span><span>OVO</span><span>Seabank</span></div></div>
+        <div class="info-box"><h3><i class="fas fa-star"></i> Testimoni</h3><div class="testi">⭐ "Bot stabil, top-up cepat!" — Arya ( Owner )</div><div class="testi">⭐ "Pelayanan ramah, proses instan." — Cia ( Admin )</div></div>
+    </div>
+    <footer><p>© 2026 arxxzz dev</p><p><i class="fab fa-instagram"></i> <i class="fab fa-tiktok"></i> <i class="fab fa-youtube"></i> <i class="fab fa-whatsapp"></i></p></footer>
+</div>
+
+<!-- MODAL PRODUK PREMIUM APPS -->
+<div id="premiumModal" class="modal-overlay"><div class="modal-content"><span class="modal-close" id="closePremiumModal">&times;</span><div class="step-title">Pilih Aplikasi Premium</div>
+    <div style="display:flex; gap:1rem; margin-bottom:1.5rem;"><div class="app-card" data-app="alight" style="flex:1; background:#f8fafc; border-radius:1rem; padding:1rem; text-align:center; cursor:pointer; border:2px solid transparent;"><i class="fas fa-video"></i><h3>Alight Motion</h3></div><div class="app-card" data-app="capcut" style="flex:1; background:#f8fafc; border-radius:1rem; padding:1rem; text-align:center; cursor:pointer; border:2px solid transparent;"><i class="fas fa-film"></i><h3>CapCut</h3></div></div>
+    <div id="premiumTipeGroup" class="option-group" style="display:none;"><label>Tipe Premium</label><div id="premiumTipeOptions" class="option-buttons"></div></div>
+    <div id="premiumDurasiGroup" class="option-group" style="display:none;"><label>Jangka Waktu</label><div id="premiumDurasiOptions" class="option-buttons"></div></div>
+    <div id="premiumPriceDisplay" style="display:none;"><div class="total-price">Total: <span id="premiumTotalPrice">Rp0</span></div><button id="premiumPayBtn" class="pay-btn">Bayar Sekarang</button></div>
+</div></div>
+
+<!-- MODAL PRODUK PANEL BOT -->
+<div id="botModal" class="modal-overlay"><div class="modal-content"><span class="modal-close" id="closeBotModal">&times;</span><div class="step-title">Pilih Kapasitas Bot WhatsApp</div>
+    <div id="botOptions" class="option-buttons" style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem;"></div>
+    <div id="botPriceDisplay" style="display:none;"><div class="total-price">Total: <span id="botTotalPrice">Rp0</span></div><button id="botPayBtn" class="pay-btn">Bayar Sekarang</button></div>
+</div></div>
+
+<!-- MODAL PEMBAYARAN (METODE + KONFIRMASI) -->
+<div id="paymentModal" class="modal-overlay"><div class="modal-content"><span class="modal-close" id="closePaymentModal">&times;</span><div class="step-title">Pilih Metode Pembayaran</div>
+    <div class="method-list" id="methodList">
+        <div class="method-item" data-method="dana"><i class="fab fa-solid fa-wallet"></i> Dana</div>
+        <div class="method-item" data-method="ovo"><i class="fab fa-solid fa-wallet"></i> OVO</div>
+        <div class="method-item" data-method="seabank"><i class="fas fa-university"></i> Seabank</div>
+        <div class="method-item" data-method="qris"><i class="fas fa-qrcode"></i> QRIS</div>
+    </div>
+    <div id="paymentDetailArea" style="display:none;"></div>
+    <button id="confirmPaymentBtn" class="confirm-btn" style="display:none;">Saya Sudah Bayar → Kirim ke Admin</button>
+</div></div>
+
+<script>
+    // Konfigurasi nomor admin WhatsApp (ganti dengan nomor Anda)
+    const ADMIN_WA = "6281944564331"; // GANTI DENGAN NOMOR WHATSAPP ADMIN
+
+    // Data harga premium apps (sama seperti sebelumnya)
+    const priceMap = { sharing: { "1 Bulan": 2000, "1 Tahun": 10000 }, private: { "1 Bulan": 7000, "1 Tahun": 20000 } };
+    let selectedApp = null, selectedTipe = null, selectedDurasi = null, currentPremiumPrice = 0;
+    // Data bot
+    const botPrices = { "1 GB":1000,"2 GB":2000,"3 GB":3000,"4 GB":5000,"5 GB":6000,"6 GB":7000,"7 GB":8000,"8 GB":9000,"9 GB":11000,"10 GB":12000,"UNLIMITED":15000 };
+    let selectedBot = null, currentBotPrice = 0;
+
+    // Variabel untuk menyimpan pesanan sementara sebelum pembayaran
+    let pendingOrder = null; // { type, detail, total }
+
+    // Elemen modal
+    const premiumModal = document.getElementById('premiumModal');
+    const closePremiumModal = document.getElementById('closePremiumModal');
+    const premiumCard = document.getElementById('premiumCard');
+    const botModal = document.getElementById('botModal');
+    const closeBotModal = document.getElementById('closeBotModal');
+    const botCard = document.getElementById('botCard');
+    const paymentModal = document.getElementById('paymentModal');
+    const closePaymentModal = document.getElementById('closePaymentModal');
+    const methodListDiv = document.getElementById('methodList');
+    const paymentDetailArea = document.getElementById('paymentDetailArea');
+    const confirmBtn = document.getElementById('confirmPaymentBtn');
+
+    // Data metode pembayaran
+    const paymentMethods = {
+        dana: { name: "Dana", number: "081944564331", instruction: "Silakan transfer ke nomor Dana di bawah ini:" },
+        ovo: { name: "OVO", number: "081944564331", instruction: "Silakan transfer ke nomor OVO:" },
+        seabank: { name: "Seabank", number: "SEDANG EROR MOHON PILIH YANG LAIN", instruction: "Transfer ke rekening Seabank:" },
+        qris: { name: "QRIS", image: "https://api.imghippo.com/files/kz7064EEM.jpg", instruction: "Scan QRIS berikut:" }
+    };
+
+    // Helper: tampilkan modal pembayaran dengan order yang sudah dipilih
+    function showPaymentModal(order) {
+        pendingOrder = order;
+        paymentModal.style.display = 'flex';
+        paymentDetailArea.style.display = 'none';
+        confirmBtn.style.display = 'none';
+        paymentDetailArea.innerHTML = '';
+    }
+
+    // Event listener untuk metode pembayaran
+    document.querySelectorAll('.method-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const method = item.dataset.method;
+            const data = paymentMethods[method];
+            if (!data) return;
+            let html = `<div class="payment-detail"><strong>${data.instruction}</strong><br>`;
+            if (method === 'qris') {
+                html += `<img src="${data.image}" alt="QRIS" class="qris-img" style="max-width:200px; margin:10px auto;"><br>`;
+                html += `<button class="copy-btn" onclick="alert('Simpan gambar QRIS, scan untuk bayar')">Simpan QRIS</button>`;
+            } else {
+                html += `<div style="font-size:1.2rem; font-weight:bold; margin:10px 0;">${data.number}</div>`;
+                html += `<button class="copy-btn" onclick="navigator.clipboard.writeText('${data.number}'); alert('Nomor disalin!')">Salin Nomor</button>`;
+            }
+            html += `</div>`;
+            paymentDetailArea.innerHTML = html;
+            paymentDetailArea.style.display = 'block';
+            confirmBtn.style.display = 'block';
+        });
+    });
+
+    // Konfirmasi pembayaran: kirim pesan ke WhatsApp admin
+    confirmBtn.onclick = () => {
+        if (!pendingOrder) return;
+        // Ambil metode yang sedang dipilih (dari detail area? kita simpan dari klik terakhir)
+        let selectedMethod = null;
+        for (let m of ['dana','ovo','seabank','qris']) {
+            if (paymentDetailArea.innerHTML.includes(paymentMethods[m].instruction)) {
+                selectedMethod = m;
+                break;
+            }
+        }
+        if (!selectedMethod) {
+            alert("Pilih metode pembayaran terlebih dahulu!");
+            return;
+        }
+        const methodName = paymentMethods[selectedMethod].name;
+        // Buat pesan WhatsApp
+        let message = `*PESANAN BARU*%0A`;
+        if (pendingOrder.type === 'premium') {
+            message += `Produk: Aplikasi Premium (${pendingOrder.appName})%0A`;
+            message += `Tipe: ${pendingOrder.tipe}%0A`;
+            message += `Durasi: ${pendingOrder.durasi}%0A`;
+        } else if (pendingOrder.type === 'bot') {
+            message += `Produk: Panel Bot WhatsApp%0A`;
+            message += `Paket: ${pendingOrder.paket}%0A`;
+        }
+        message += `Total: Rp${pendingOrder.total.toLocaleString()}%0A`;
+        message += `Metode Bayar: ${methodName}%0A`;
+        message += `Status: Menunggu konfirmasi admin`;
+        const waUrl = `https://wa.me/${ADMIN_WA}?text=${message}`;
+        window.open(waUrl, '_blank');
+        alert("Pesanan telah dikirim ke admin. Tunggu konfirmasi via WhatsApp.");
+        paymentModal.style.display = 'none';
+        pendingOrder = null;
+    };
+
+    // ========== PREMIUM APPS LOGIC ==========
+    premiumCard.onclick = () => { premiumModal.style.display = 'flex'; resetPremium(); };
+    closePremiumModal.onclick = () => premiumModal.style.display = 'none';
+    function resetPremium() {
+        selectedApp=null; selectedTipe=null; selectedDurasi=null; currentPremiumPrice=0;
+        document.querySelectorAll('#premiumModal .app-card').forEach(c=>c.style.borderColor='transparent');
+        document.getElementById('premiumTipeGroup').style.display='none';
+        document.getElementById('premiumDurasiGroup').style.display='none';
+        document.getElementById('premiumPriceDisplay').style.display='none';
+        document.getElementById('premiumTipeOptions').innerHTML='';
+        document.getElementById('premiumDurasiOptions').innerHTML='';
+    }
+    document.querySelectorAll('#premiumModal .app-card').forEach(card=>{
+        card.addEventListener('click',()=>{
+            document.querySelectorAll('#premiumModal .app-card').forEach(c=>c.style.borderColor='transparent');
+            card.style.borderColor='#8b5cf6';
+            selectedApp = card.dataset.app;
+            const tipeDiv = document.getElementById('premiumTipeOptions');
+            tipeDiv.innerHTML='';
+            for(const tipe of ['sharing','private']){
+                const btn=document.createElement('div');
+                btn.className='option-btn';
+                btn.textContent=tipe.charAt(0).toUpperCase()+tipe.slice(1);
+                btn.onclick=()=>{
+                    document.querySelectorAll('#premiumTipeOptions .option-btn').forEach(b=>b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    selectedTipe=tipe;
+                    const durasiDiv=document.getElementById('premiumDurasiOptions');
+                    durasiDiv.innerHTML='';
+                    for(const durasi of ['1 Bulan','1 Tahun']){
+                        const dBtn=document.createElement('div');
+                        dBtn.className='option-btn';
+                        const harga=priceMap[tipe][durasi];
+                        dBtn.textContent=`${durasi} - Rp${harga.toLocaleString()}`;
+                        dBtn.onclick=()=>{
+                            document.querySelectorAll('#premiumDurasiOptions .option-btn').forEach(b=>b.classList.remove('selected'));
+                            dBtn.classList.add('selected');
+                            selectedDurasi=durasi;
+                            currentPremiumPrice=harga;
+                            document.getElementById('premiumTotalPrice').innerText=`Rp${currentPremiumPrice.toLocaleString()}`;
+                            document.getElementById('premiumPriceDisplay').style.display='block';
+                        };
+                        durasiDiv.appendChild(dBtn);
+                    }
+                    document.getElementById('premiumDurasiGroup').style.display='block';
+                    document.getElementById('premiumPriceDisplay').style.display='none';
+                };
+                tipeDiv.appendChild(btn);
+            }
+            document.getElementById('premiumTipeGroup').style.display='block';
+            document.getElementById('premiumDurasiGroup').style.display='none';
+            document.getElementById('premiumPriceDisplay').style.display='none';
+        });
+    });
+    document.getElementById('premiumPayBtn').onclick = () => {
+        if(!selectedApp || !selectedTipe || !selectedDurasi){ alert("Lengkapi pilihan!"); return; }
+        const appName = selectedApp === 'alight' ? 'Alight Motion' : 'CapCut';
+        const order = {
+            type: 'premium',
+            appName: appName,
+            tipe: selectedTipe,
+            durasi: selectedDurasi,
+            total: currentPremiumPrice
+        };
+        premiumModal.style.display = 'none';
+        showPaymentModal(order);
+    };
+
+    // ========== BOT LOGIC ==========
+    botCard.onclick = () => { botModal.style.display = 'flex'; resetBot(); };
+    closeBotModal.onclick = () => botModal.style.display = 'none';
+    function resetBot(){
+        selectedBot=null; currentBotPrice=0;
+        document.getElementById('botPriceDisplay').style.display='none';
+        const container = document.getElementById('botOptions');
+        container.innerHTML='';
+        for(const [gb,price] of Object.entries(botPrices)){
+            const btn=document.createElement('div');
+            btn.className='option-btn';
+            btn.textContent=`${gb} - Rp${price.toLocaleString()}`;
+            btn.onclick=()=>{
+                document.querySelectorAll('#botOptions .option-btn').forEach(b=>b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedBot=gb;
+                currentBotPrice=price;
+                document.getElementById('botTotalPrice').innerText=`Rp${currentBotPrice.toLocaleString()}`;
+                document.getElementById('botPriceDisplay').style.display='block';
+            };
+            container.appendChild(btn);
+        }
+    }
+    document.getElementById('botPayBtn').onclick = () => {
+        if(!selectedBot){ alert("Pilih kapasitas bot!"); return; }
+        const order = {
+            type: 'bot',
+            paket: selectedBot,
+            total: currentBotPrice
+        };
+        botModal.style.display = 'none';
+        showPaymentModal(order);
+    };
+
+    // Tutup modal pembayaran jika klik close atau luar
+    closePaymentModal.onclick = () => paymentModal.style.display = 'none';
+    window.onclick = (e) => {
+        if(e.target === premiumModal) premiumModal.style.display='none';
+        if(e.target === botModal) botModal.style.display='none';
+        if(e.target === paymentModal) paymentModal.style.display='none';
+    };
+</script>
+</body>
+</html>
